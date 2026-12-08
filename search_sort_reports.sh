@@ -40,12 +40,46 @@ sort_tasks() {
 }
 
 daily_report() {
-    echo "daily_report not done yet"
+   today=$(date +%F)
+
+    echo "===== DAILY TASK REPORT: $today =====" > daily_report.txt
+    echo "" >> daily_report.txt
+
+    echo "Completed tasks due today:" >> daily_report.txt
+    awk -F'|' -v t="$today" '$5==t && $6=="Done"' "$TASK_FILE" >> daily_report.txt
+    echo "" >> daily_report.txt
+
+    echo "Pending tasks due today:" >> daily_report.txt
+    awk -F'|' -v t="$today" '$5==t && $6=="Pending"' "$TASK_FILE" >> daily_report.txt
+    echo "" >> daily_report.txt
+
+    echo "Overdue tasks:" >> daily_report.txt
+    awk -F'|' -v t="$today" '$5<t && $6=="Pending"' "$TASK_FILE" >> daily_report.txt
+
+    cat daily_report.txt
 }
 
 weekly_report() {
-    echo "weekly_report not done yet"
+    today=$(date +%F)
+    week_end=$(date -d "+7 days" +%F)
+
+    echo "===== WEEKLY TASK REPORT: $today to $week_end =====" > weekly_report.txt
+    echo "" >> weekly_report.txt
+
+    echo "Completed tasks due this week:" >> weekly_report.txt
+    awk -F'|' -v s="$today" -v e="$week_end" '$5>=s && $5<=e && $6=="Done"' "$TASK_FILE" >> weekly_report.txt
+    echo "" >> weekly_report.txt
+
+    echo "Pending tasks due this week:" >> weekly_report.txt
+    awk -F'|' -v s="$today" -v e="$week_end" '$5>=s && $5<=e && $6=="Pending"' "$TASK_FILE" >> weekly_report.txt
+    echo "" >> weekly_report.txt
+
+    echo "Overdue tasks:" >> weekly_report.txt
+    awk -F'|' -v t="$today" '$5<t && $6=="Pending"' "$TASK_FILE" >> weekly_report.txt
+
+    cat weekly_report.txt
 }
 
 # temporary test line, remove later
-sort_tasks
+daily_report
+weekly_report
