@@ -21,7 +21,22 @@ search_tasks() {
 }
 
 sort_tasks() {
-    echo "sort_tasks not done yet"
+   echo "Sort tasks by:"
+    echo "1. Priority (High to Low)"
+    echo "2. Due date (earliest first)"
+    read -p "Enter choice: " choice
+
+    case "$choice" in
+        1)
+            awk -F'|' '{ if ($4=="High") n=1; else if ($4=="Medium") n=2; else n=3; print n "|" $0 }' "$TASK_FILE" | sort -t'|' -k1,1n | cut -d'|' -f2-
+            ;;
+        2)
+            sort -t'|' -k5,5 "$TASK_FILE"
+            ;;
+        *)
+            echo "Error: invalid choice."
+            ;;
+    esac
 }
 
 daily_report() {
@@ -33,4 +48,4 @@ weekly_report() {
 }
 
 # temporary test line, remove later
-search_tasks
+sort_tasks
