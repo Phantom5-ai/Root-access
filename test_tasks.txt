@@ -1,0 +1,6 @@
+1|Finish lab|Bash lab report|High|2026-12-08|Pending
+2|Buy books|Get textbooks|Low|2026-12-12|Pending
+3|Call tutor|Ask about quiz|Medium|2026-12-08|Done
+4|Group meeting|Plan project demo|High|2026-12-14|Pending
+5|Pay fees|Tuition payment|High|2026-12-05|Pending
+6|Laundry|Wash clothes|Low|2026-12-09|Done
