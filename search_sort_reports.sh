@@ -3,7 +3,21 @@
 TASK_FILE="test_tasks.txt"
 
 search_tasks() {
-    echo "search_tasks not done yet"
+   read -p "Enter a keyword to search for: " keyword
+
+    if [ -z "$keyword" ]; then
+        echo "Error: keyword cannot be empty."
+        return
+    fi
+
+    results=$(grep -i "$keyword" "$TASK_FILE")
+
+    if [ -z "$results" ]; then
+        echo "No tasks found matching '$keyword'."
+    else
+        echo "Search results for '$keyword':"
+        echo "$results"
+    fi
 }
 
 sort_tasks() {
