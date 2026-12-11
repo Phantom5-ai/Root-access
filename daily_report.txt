@@ -1,0 +1,10 @@
+===== DAILY TASK REPORT: 2026-12-08 =====
+
+Completed tasks due today:
+3|Call tutor|Ask about quiz|Medium|2026-12-08|Done
+
+Pending tasks due today:
+1|Finish lab|Bash lab report|High|2026-12-08|Pending
+
+Overdue tasks:
+5|Pay fees|Tuition payment|High|2026-12-05|Pending
