@@ -79,7 +79,3 @@ weekly_report() {
 
     cat weekly_report.txt
 }
-
-# temporary test line, remove later
-daily_report
-weekly_report
